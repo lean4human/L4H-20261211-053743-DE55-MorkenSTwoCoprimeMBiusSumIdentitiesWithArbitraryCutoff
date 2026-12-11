@@ -24,6 +24,30 @@
           "value": "数列 A112399，即 Möbius 函数在不超过指标且与指标互素的整数上之和，是 Mertens 函数的自然互素类比，Morken 对它猜想了两个因子和公式。对任意截断（而不仅是截断等于指标的情形）证明它们，使其成为可广泛使用的工具。\n\n证明基于逐点的 Möbius 消去：当某因子无平方因子且余因子与之互素时，该因子的 Möbius 值乘以该因子与余因子之积的 Möbius 值等于余因子的 Möbius 值，否则为零；再结合 Möbius 函数在一个正整数所有因子上之和在该整数为一时等于一、否则为零，重新分组即得 (1)。对于 (2)，验证卷积恒等式：Möbius 函数与根基整除固定整数的那些整数的指示函数的 Dirichlet 卷积，等于限制在与固定整数互素的整数上的 Möbius 函数，再对不超过截断的所有整数求和。"
         }
       },
+      "review": {
+        "boundary_cases": "$X=0$ included (both sides are empty sums, $0$); $n=1$ included (both reduce to $M(X)$); divisors $d>X$ contribute $C_d(0)=0$. Note $\\operatorname{rad}(q)\\mid n$ does not require $q\\mid n$.",
+        "correspondence": {
+          "conclusion": "(1) $C_n(X)=\\sum_{d\\mid n,\\ \\mu(d)\\ne0}C_d(\\lfloor X/d\\rfloor)$. (2) $C_n(X)=\\sum_{1\\le q\\le X,\\ \\operatorname{rad}(q)\\mid n}M(\\lfloor X/q\\rfloor)$.",
+          "correspondence": "Theorem 1 (note.tex l.83-94) is stated for every n>=1 and X>=0; the Lean `∀ n X : ℕ, 1 ≤ n → ...` conjoins both identities. `morkenC n X` sums μ k over `(Finset.Icc 1 X).filter (Nat.Coprime k n)`, exactly C_n(X); the outer filter `(μ d : ℤ) ≠ 0` on `n.divisors` restricts the divisor, not n, as the source stresses; ℕ division `X / d`, `X / q` is the floor for positive d, q. The second sum ranges over `Finset.Icc 1 X` filtered by `morkenRad q ∣ n` with `morkenRad q = ∏ p ∈ q.primeFactors, p`, which is rad(q) (rad(1)=1), and `morkenM` is the Mertens function, so both conclusions, the X=0 and d>X boundaries, and quantifiers match the source.",
+          "definitions": "$\\mu$ is the integer-valued Möbius function ($\\mu(1)=1$). For integers $n\\ge1$, $X\\ge0$: $C_n(X)=\\sum_{1\\le k\\le X,(k,n)=1}\\mu(k)$; $M(X)=\\sum_{1\\le k\\le X}\\mu(k)$ (Mertens, A002321); $\\operatorname{rad}(n)=\\prod_{p\\mid n}p$, $\\operatorname{rad}(1)=1$ (A007947); $(k,n)$ is the gcd; empty sums are $0$. A112399 is $a(n)=C_n(n)$.",
+          "hypotheses": "Only $n\\ge1$ and $X\\ge0$ integers.",
+          "reviewer": "site-review-UlqIA8sjCX1FEs-TaOVbgA5GDWkmL536J6Rf7Bl6K0s",
+          "scope": "Original curated target direct-b7542dc6ba7ed71b530ec3ed / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $\\mu$ be the Möbius function, $C_n(X)=\\sum_{1\\le k\\le X,\\,(k,n)=1}\\mu(k)$, $M(X)=\\sum_{1\\le k\\le X}\\mu(k)$ (Mertens function) and $\\operatorname{rad}(n)=\\prod_{p\\mid n}p$ with $\\operatorname{rad}(1)=1$. For all integers $n\\ge1$ and $X\\ge0$: (1) $C_n(X)=\\sum_{d\\mid n,\\ \\mu(d)\\ne0}C_d(\\lfloor X/d\\rfloor)$; (2) $C_n(X)=\\sum_{1\\le q\\le X,\\ \\operatorname{rad}(q)\\mid n}M(\\lfloor X/q\\rfloor)$. Here $d$ runs over positive divisors of $n$, and $\\operatorname{rad}(q)\\mid n$ does not require $q\\mid n$. The case $X=n$ concerns $a(n)=C_n(n)$, the sequence A112399."
+        },
+        "dependencies": "Pointwise identity $\\mu(d)\\mu(dm)=\\mu(m)$ if $\\mu(d)\\ne0$ and $(m,d)=1$, else $0$; $\\sum_{d\\mid g}\\mu(d)=\\mathbf 1_{g=1}$; convolution identity $\\sum_{q\\mid r}h_n(q)\\mu(r/q)=\\mu(r)\\mathbf 1_{(r,n)=1}$ with $h_n(q)=\\mathbf 1_{\\operatorname{rad}(q)\\mid n}$.",
+        "domains": "$n$ positive integer, $X$ nonnegative integer; $d$ ranges over positive divisors of $n$; $q$ over integers $1\\le q\\le X$.",
+        "evidence": {
+          "audit_sha256": "442db50a30314171ec641e7f856ed33f5b2f25ff683916d166be1ff5eeb1ffcf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d7d95db0a00ddcda93a50f04f9807b9d860bb2b093c8d1cfbe7f7e0a22f1e107"
+        },
+        "nonvacuity": "Every $n\\ge1$, $X\\ge0$ satisfies the hypotheses. Source example $a(10)=-1$: in (1) the contributions from $d=1,2,5,10$ are $-1,-1,0,1$; in (2) the allowed $q=1,2,4,5,8,10$ give $-1,-2,0,0,1,1$.",
+        "preparer": "site-publication-20c3e1eb9c6f1c7da97a951c3ed8f0e1884808ac",
+        "reviewer": "site-review-UlqIA8sjCX1FEs-TaOVbgA5GDWkmL536J6Rf7Bl6K0s",
+        "source_sha256": "ec41050c97e7e1e7359f9747f47615c2604c5f0ddee992ad95296473950c139b",
+        "target_digest": "2d0d8bc0f371c3d696549d3734f1de4c782cb4a2c5563569a5551d1ef835c5f6"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "20c3e1eb9c6f1c7da97a951c3ed8f0e1884808ac",
         "sha256": "ec41050c97e7e1e7359f9747f47615c2604c5f0ddee992ad95296473950c139b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2d0d8bc0f371c3d696549d3734f1de4c782cb4a2c5563569a5551d1ef835c5f6"
     }
   }

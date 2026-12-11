@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\mu$ be the Möbius function, $C_n(X)=\\sum_{1\\le k\\le X,\\,(k,n)=1}\\mu(k)$, $M(X)=\\sum_{1\\le k\\le X}\\mu(k)$ (Mertens function) and $\\operatorname{rad}(n)=\\prod_{p\\mid n}p$ with $\\operatorname{rad}(1)=1$. For all integers $n\\ge1$ and $X\\ge0$: (1) $C_n(X)=\\sum_{d\\mid n,\\ \\mu(d)\\ne0}C_d(\\lfloor X/d\\rfloor)$; (2) $C_n(X)=\\sum_{1\\le q\\le X,\\ \\operatorname{rad}(q)\\mid n}M(\\lfloor X/q\\rfloor)$. Here $d$ runs over positive divisors of $n$, and $\\operatorname{rad}(q)\\mid n$ does not require $q\\mid n$. The case $X=n$ concerns $a(n)=C_n(n)$, the sequence A112399.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\nopen ArithmeticFunction\nopen scoped ArithmeticFunction.Moebius\n\n-- Source §1: C_n(X) = ∑_{1 ≤ k ≤ X, (k,n)=1} μ(k)\ndef morkenC (n X : ℕ) : ℤ :=\n  ∑ k ∈ (Finset.Icc 1 X).filter (fun k => Nat.Coprime k n), (μ k : ℤ)\n\n-- Source §1: Mertens function M(X) = ∑_{1 ≤ k ≤ X} μ(k)\ndef morkenM (X : ℕ) : ℤ :=\n  ∑ k ∈ Finset.Icc 1 X, (μ k : ℤ)\n\n-- Source §1: rad(n) = ∏_{p ∣ n} p, rad(1) = 1\ndef morkenRad (n : ℕ) : ℕ :=\n  ∏ p ∈ n.primeFactors, p\n\ndef wishpool_target_prop : Prop :=\n  ∀ n X : ℕ, 1 ≤ n →\n    morkenC n X =\n        ∑ d ∈ n.divisors.filter (fun d => (μ d : ℤ) ≠ 0), morkenC d (X / d) ∧\n    morkenC n X =\n        ∑ q ∈ (Finset.Icc 1 X).filter (fun q => morkenRad q ∣ n), morkenM (X / q)\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-20c3e1eb9c6f1c7da97a951c3ed8f0e1884808ac",
+  "reading": {
+    "en": {
+      "contribution": "The proof rests on a pointwise Möbius cancellation: the Möbius value of a divisor times the Möbius value of the product of that divisor and a cofactor equals the Möbius value of the cofactor when the divisor is squarefree and the cofactor is coprime to it, and zero otherwise, together with the fact that the sum of the Möbius function over the divisors of a positive integer is one when that integer is one and zero otherwise. This gives (1) by regrouping. For (2) one verifies the convolution identity stating that the Dirichlet convolution of the Möbius function with the indicator of the integers whose radical divides the fixed integer equals the Möbius function restricted to integers coprime to the fixed integer, and sums over all integers up to the cutoff.",
+      "credit": "Conjectured by Jamie Morken (OEIS A112399, rev. 41, 18 Sep 2026). Alternative proofs by Haobo Ma and Wenlin Zhang. Identity (1) is a specialization of Sander–Sander (2009, proof of Prop. 4) and equivalent to Ramaré (2014, §1); identity (2) follows from Ramaré (2015, (16.1)).",
+      "motivation": "The sequence A112399, the sum of the Möbius function over the integers up to the index that are coprime to the index, is a natural coprime analogue of the Mertens function, and Morken conjectured two divisor-sum formulas for it. Proving them for an arbitrary cutoff rather than only for the cutoff equal to the index makes them usable as a general tool.",
+      "statement": "Let $\\mu$ be the Möbius function, $C_n(X)=\\sum_{1\\le k\\le X,\\,(k,n)=1}\\mu(k)$, $M(X)=\\sum_{1\\le k\\le X}\\mu(k)$ (Mertens function) and $\\operatorname{rad}(n)=\\prod_{p\\mid n}p$ with $\\operatorname{rad}(1)=1$. For all integers $n\\ge1$ and $X\\ge0$: (1) $C_n(X)=\\sum_{d\\mid n,\\ \\mu(d)\\ne0}C_d(\\lfloor X/d\\rfloor)$; (2) $C_n(X)=\\sum_{1\\le q\\le X,\\ \\operatorname{rad}(q)\\mid n}M(\\lfloor X/q\\rfloor)$. Here $d$ runs over positive divisors of $n$, and $\\operatorname{rad}(q)\\mid n$ does not require $q\\mid n$. The case $X=n$ concerns $a(n)=C_n(n)$, the sequence A112399.",
+      "title": "Morken's two coprime Möbius sum identities with arbitrary cutoff"
+    },
+    "zh": {
+      "contribution": "证明基于逐点的 Möbius 消去：当某因子无平方因子且余因子与之互素时，该因子的 Möbius 值乘以该因子与余因子之积的 Möbius 值等于余因子的 Möbius 值，否则为零；再结合 Möbius 函数在一个正整数所有因子上之和在该整数为一时等于一、否则为零，重新分组即得 (1)。对于 (2)，验证卷积恒等式：Möbius 函数与根基整除固定整数的那些整数的指示函数的 Dirichlet 卷积，等于限制在与固定整数互素的整数上的 Möbius 函数，再对不超过截断的所有整数求和。",
+      "credit": "由 Jamie Morken 猜想（OEIS A112399，rev. 41，2026 年 9 月 18 日）。Haobo Ma 与 Wenlin Zhang 给出另证。恒等式 (1) 是 Sander–Sander（2009，命题 4 的证明）的特例，并等价于 Ramaré（2014，§1）；恒等式 (2) 可由 Ramaré（2015，(16.1)）得到。",
+      "motivation": "数列 A112399，即 Möbius 函数在不超过指标且与指标互素的整数上之和，是 Mertens 函数的自然互素类比，Morken 对它猜想了两个因子和公式。对任意截断（而不仅是截断等于指标的情形）证明它们，使其成为可广泛使用的工具。",
+      "statement": "设 $\\mu$ 为 Möbius 函数，$C_n(X)=\\sum_{1\\le k\\le X,\\,(k,n)=1}\\mu(k)$，$M(X)=\\sum_{1\\le k\\le X}\\mu(k)$（Mertens 函数），$\\operatorname{rad}(n)=\\prod_{p\\mid n}p$，且 $\\operatorname{rad}(1)=1$。对所有整数 $n\\ge1$ 与 $X\\ge0$：(1) $C_n(X)=\\sum_{d\\mid n,\\ \\mu(d)\\ne0}C_d(\\lfloor X/d\\rfloor)$；(2) $C_n(X)=\\sum_{1\\le q\\le X,\\ \\operatorname{rad}(q)\\mid n}M(\\lfloor X/q\\rfloor)$。其中 $d$ 取遍 $n$ 的正因子，而 $\\operatorname{rad}(q)\\mid n$ 并不要求 $q\\mid n$。取 $X=n$ 即涉及数列 A112399：$a(n)=C_n(n)$。",
+      "title": "Morken 的两个互素 Möbius 和恒等式（任意截断）"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-053743-DE55-MorkenSTwoCoprimeMBiusSumIdentitiesWithArbitraryCutoff",
+  "review_scope": {
+    "boundary_cases": "$X=0$ included (both sides are empty sums, $0$); $n=1$ included (both reduce to $M(X)$); divisors $d>X$ contribute $C_d(0)=0$. Note $\\operatorname{rad}(q)\\mid n$ does not require $q\\mid n$.",
+    "correspondence": {
+      "conclusion": "(1) $C_n(X)=\\sum_{d\\mid n,\\ \\mu(d)\\ne0}C_d(\\lfloor X/d\\rfloor)$. (2) $C_n(X)=\\sum_{1\\le q\\le X,\\ \\operatorname{rad}(q)\\mid n}M(\\lfloor X/q\\rfloor)$.",
+      "correspondence": "Theorem 1 (note.tex l.83-94) is stated for every n>=1 and X>=0; the Lean `∀ n X : ℕ, 1 ≤ n → ...` conjoins both identities. `morkenC n X` sums μ k over `(Finset.Icc 1 X).filter (Nat.Coprime k n)`, exactly C_n(X); the outer filter `(μ d : ℤ) ≠ 0` on `n.divisors` restricts the divisor, not n, as the source stresses; ℕ division `X / d`, `X / q` is the floor for positive d, q. The second sum ranges over `Finset.Icc 1 X` filtered by `morkenRad q ∣ n` with `morkenRad q = ∏ p ∈ q.primeFactors, p`, which is rad(q) (rad(1)=1), and `morkenM` is the Mertens function, so both conclusions, the X=0 and d>X boundaries, and quantifiers match the source.",
+      "definitions": "$\\mu$ is the integer-valued Möbius function ($\\mu(1)=1$). For integers $n\\ge1$, $X\\ge0$: $C_n(X)=\\sum_{1\\le k\\le X,(k,n)=1}\\mu(k)$; $M(X)=\\sum_{1\\le k\\le X}\\mu(k)$ (Mertens, A002321); $\\operatorname{rad}(n)=\\prod_{p\\mid n}p$, $\\operatorname{rad}(1)=1$ (A007947); $(k,n)$ is the gcd; empty sums are $0$. A112399 is $a(n)=C_n(n)$.",
+      "hypotheses": "Only $n\\ge1$ and $X\\ge0$ integers.",
+      "reviewer": "site-review-UlqIA8sjCX1FEs-TaOVbgA5GDWkmL536J6Rf7Bl6K0s",
+      "scope": "Original curated target direct-b7542dc6ba7ed71b530ec3ed / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $\\mu$ be the Möbius function, $C_n(X)=\\sum_{1\\le k\\le X,\\,(k,n)=1}\\mu(k)$, $M(X)=\\sum_{1\\le k\\le X}\\mu(k)$ (Mertens function) and $\\operatorname{rad}(n)=\\prod_{p\\mid n}p$ with $\\operatorname{rad}(1)=1$. For all integers $n\\ge1$ and $X\\ge0$: (1) $C_n(X)=\\sum_{d\\mid n,\\ \\mu(d)\\ne0}C_d(\\lfloor X/d\\rfloor)$; (2) $C_n(X)=\\sum_{1\\le q\\le X,\\ \\operatorname{rad}(q)\\mid n}M(\\lfloor X/q\\rfloor)$. Here $d$ runs over positive divisors of $n$, and $\\operatorname{rad}(q)\\mid n$ does not require $q\\mid n$. The case $X=n$ concerns $a(n)=C_n(n)$, the sequence A112399."
+    },
+    "dependencies": "Pointwise identity $\\mu(d)\\mu(dm)=\\mu(m)$ if $\\mu(d)\\ne0$ and $(m,d)=1$, else $0$; $\\sum_{d\\mid g}\\mu(d)=\\mathbf 1_{g=1}$; convolution identity $\\sum_{q\\mid r}h_n(q)\\mu(r/q)=\\mu(r)\\mathbf 1_{(r,n)=1}$ with $h_n(q)=\\mathbf 1_{\\operatorname{rad}(q)\\mid n}$.",
+    "domains": "$n$ positive integer, $X$ nonnegative integer; $d$ ranges over positive divisors of $n$; $q$ over integers $1\\le q\\le X$.",
+    "nonvacuity": "Every $n\\ge1$, $X\\ge0$ satisfies the hypotheses. Source example $a(10)=-1$: in (1) the contributions from $d=1,2,5,10$ are $-1,-1,0,1$; in (2) the allowed $q=1,2,4,5,8,10$ give $-1,-2,0,0,1,1$.",
+    "preparer": "site-publication-20c3e1eb9c6f1c7da97a951c3ed8f0e1884808ac",
+    "reviewer": "site-review-UlqIA8sjCX1FEs-TaOVbgA5GDWkmL536J6Rf7Bl6K0s",
+    "source_sha256": "ec41050c97e7e1e7359f9747f47615c2604c5f0ddee992ad95296473950c139b",
+    "target_digest": "2d0d8bc0f371c3d696549d3734f1de4c782cb4a2c5563569a5551d1ef835c5f6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 84–93",
+    "path": "README.md",
+    "prior_credit": "Conjectured by Jamie Morken (OEIS A112399, rev. 41, 18 Sep 2026). Alternative proofs by Haobo Ma and Wenlin Zhang. Identity (1) is a specialization of Sander–Sander (2009, proof of Prop. 4) and equivalent to Ramaré (2014, §1); identity (2) follows from Ramaré (2015, (16.1)).",
+    "revision": "20c3e1eb9c6f1c7da97a951c3ed8f0e1884808ac",
+    "sha256": "ec41050c97e7e1e7359f9747f47615c2604c5f0ddee992ad95296473950c139b"
+  },
+  "source_digest": "ec41050c97e7e1e7359f9747f47615c2604c5f0ddee992ad95296473950c139b",
+  "sources": {
+    "README.md": {
+      "sha256": "ec41050c97e7e1e7359f9747f47615c2604c5f0ddee992ad95296473950c139b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen ArithmeticFunction\nopen scoped ArithmeticFunction.Moebius\n\n-- Source §1: C_n(X) = ∑_{1 ≤ k ≤ X, (k,n)=1} μ(k)\ndef morkenC (n X : ℕ) : ℤ :=\n  ∑ k ∈ (Finset.Icc 1 X).filter (fun k => Nat.Coprime k n), (μ k : ℤ)\n\n-- Source §1: Mertens function M(X) = ∑_{1 ≤ k ≤ X} μ(k)\ndef morkenM (X : ℕ) : ℤ :=\n  ∑ k ∈ Finset.Icc 1 X, (μ k : ℤ)\n\n-- Source §1: rad(n) = ∏_{p ∣ n} p, rad(1) = 1\ndef morkenRad (n : ℕ) : ℕ :=\n  ∏ p ∈ n.primeFactors, p\n\ndef wishpool_target_prop : Prop :=\n  ∀ n X : ℕ, 1 ≤ n →\n    morkenC n X =\n        ∑ d ∈ n.divisors.filter (fun d => (μ d : ℤ) ≠ 0), morkenC d (X / d) ∧\n    morkenC n X =\n        ∑ q ∈ (Finset.Icc 1 X).filter (fun q => morkenRad q ∣ n), morkenM (X / q)\n",
+    "state": "preparing",
+    "target_digest": "2d0d8bc0f371c3d696549d3734f1de4c782cb4a2c5563569a5551d1ef835c5f6"
+  },
+  "target_id": "proposition"
+}
