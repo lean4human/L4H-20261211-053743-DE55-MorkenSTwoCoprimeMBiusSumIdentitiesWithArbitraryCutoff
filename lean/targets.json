@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-053743-DE55-MorkenSTwoCoprimeMBiusSumIdentitiesWithArbitraryCutoff",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $\\mu$ be the Möbius function, $C_n(X)=\\sum_{1\\le k\\le X,\\,(k,n)=1}\\mu(k)$, $M(X)=\\sum_{1\\le k\\le X}\\mu(k)$ (Mertens function) and $\\operatorname{rad}(n)=\\prod_{p\\mid n}p$ with $\\operatorname{rad}(1)=1$. For all integers $n\\ge1$ and $X\\ge0$: (1) $C_n(X)=\\sum_{d\\mid n,\\ \\mu(d)\\ne0}C_d(\\lfloor X/d\\rfloor)$; (2) $C_n(X)=\\sum_{1\\le q\\le X,\\ \\operatorname{rad}(q)\\mid n}M(\\lfloor X/q\\rfloor)$. Here $d$ runs over positive divisors of $n$, and $\\operatorname{rad}(q)\\mid n$ does not require $q\\mid n$. The case $X=n$ concerns $a(n)=C_n(n)$, the sequence A112399.",
+          "title": "Morken's two coprime Möbius sum identities with arbitrary cutoff",
+          "value": "The sequence A112399, the sum of the Möbius function over the integers up to the index that are coprime to the index, is a natural coprime analogue of the Mertens function, and Morken conjectured two divisor-sum formulas for it. Proving them for an arbitrary cutoff rather than only for the cutoff equal to the index makes them usable as a general tool.\n\nThe proof rests on a pointwise Möbius cancellation: the Möbius value of a divisor times the Möbius value of the product of that divisor and a cofactor equals the Möbius value of the cofactor when the divisor is squarefree and the cofactor is coprime to it, and zero otherwise, together with the fact that the sum of the Möbius function over the divisors of a positive integer is one when that integer is one and zero otherwise. This gives (1) by regrouping. For (2) one verifies the convolution identity stating that the Dirichlet convolution of the Möbius function with the indicator of the integers whose radical divides the fixed integer equals the Möbius function restricted to integers coprime to the fixed integer, and sums over all integers up to the cutoff."
+        },
+        "zh": {
+          "statement": "设 $\\mu$ 为 Möbius 函数，$C_n(X)=\\sum_{1\\le k\\le X,\\,(k,n)=1}\\mu(k)$，$M(X)=\\sum_{1\\le k\\le X}\\mu(k)$（Mertens 函数），$\\operatorname{rad}(n)=\\prod_{p\\mid n}p$，且 $\\operatorname{rad}(1)=1$。对所有整数 $n\\ge1$ 与 $X\\ge0$：(1) $C_n(X)=\\sum_{d\\mid n,\\ \\mu(d)\\ne0}C_d(\\lfloor X/d\\rfloor)$；(2) $C_n(X)=\\sum_{1\\le q\\le X,\\ \\operatorname{rad}(q)\\mid n}M(\\lfloor X/q\\rfloor)$。其中 $d$ 取遍 $n$ 的正因子，而 $\\operatorname{rad}(q)\\mid n$ 并不要求 $q\\mid n$。取 $X=n$ 即涉及数列 A112399：$a(n)=C_n(n)$。",
+          "title": "Morken 的两个互素 Möbius 和恒等式（任意截断）",
+          "value": "数列 A112399，即 Möbius 函数在不超过指标且与指标互素的整数上之和，是 Mertens 函数的自然互素类比，Morken 对它猜想了两个因子和公式。对任意截断（而不仅是截断等于指标的情形）证明它们，使其成为可广泛使用的工具。\n\n证明基于逐点的 Möbius 消去：当某因子无平方因子且余因子与之互素时，该因子的 Möbius 值乘以该因子与余因子之积的 Möbius 值等于余因子的 Möbius 值，否则为零；再结合 Möbius 函数在一个正整数所有因子上之和在该整数为一时等于一、否则为零，重新分组即得 (1)。对于 (2)，验证卷积恒等式：Möbius 函数与根基整除固定整数的那些整数的指示函数的 Dirichlet 卷积，等于限制在与固定整数互素的整数上的 Möbius 函数，再对不超过截断的所有整数求和。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 84–93",
+        "path": "README.md",
+        "prior_credit": "Conjectured by Jamie Morken (OEIS A112399, rev. 41, 18 Sep 2026). Alternative proofs by Haobo Ma and Wenlin Zhang. Identity (1) is a specialization of Sander–Sander (2009, proof of Prop. 4) and equivalent to Ramaré (2014, §1); identity (2) follows from Ramaré (2015, (16.1)).",
+        "revision": "20c3e1eb9c6f1c7da97a951c3ed8f0e1884808ac",
+        "sha256": "ec41050c97e7e1e7359f9747f47615c2604c5f0ddee992ad95296473950c139b"
+      },
+      "state": "preparing",
+      "target_digest": "2d0d8bc0f371c3d696549d3734f1de4c782cb4a2c5563569a5551d1ef835c5f6"
+    }
+  }
 }
